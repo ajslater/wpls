@@ -145,6 +145,12 @@ omit = [
   "vulture_ignorelist.py",
 ]
 
+# devenv's CI: wpls is macOS-only (pyobjc-framework-osakit), so its checks run
+# natively on a macOS runner instead of in a Linux container.
+[tool.devenv.ci]
+container = false
+runner = "macos-latest"
+
 [tool.pytest]
 minversion = "9.0"
 addopts = [
